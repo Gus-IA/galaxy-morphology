@@ -3,6 +3,7 @@
 import copy
 import time
 from pathlib import Path
+import gc
 
 import h5py
 import numpy as np
@@ -203,13 +204,19 @@ def run_experiment(
         if row["val_macro_f1"] > best["val_macro_f1"]:
             best = {
                 **row,
-                "state": copy.deepcopy(model.state_dict()),
+                "state": {
+                    k: v.detach().cpu().clone() for k, v in model.state_dict().items()
+                },
                 "val_preds": preds,
             }
         print(
             f"{name} epoch {epoch:>2}: loss {row['train_loss']:.3f}  "
             f"val acc {row['val_acc']:.3f}  val macro-F1 {row['val_macro_f1']:.3f}"
         )
+
+    del train_dl, val_dl, model, optimizer, scheduler
+    gc.collect()
+    torch.cuda.empty_cache()
 
     return {
         "name": name,
