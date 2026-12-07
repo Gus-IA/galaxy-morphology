@@ -222,7 +222,12 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-data/
-.ipynb.checkpoints
+data/*
+!data/splits.npz
+models/*
+!models/final.pt
 *.pt
-*.json
+!models/final.pt
+logs/
+.venv/
+.ipynb_checkpoints/
