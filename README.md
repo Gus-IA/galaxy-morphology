@@ -120,6 +120,8 @@ source .venv/bin/activate          # on Windows: .venv\Scripts\activate
 
 If `python3.11` is not installed, use conda instead: `conda create -n galaxy python=3.11` and `conda activate galaxy`.
 
+PyTorch 2.2.0 is not compatible with NumPy 2, so NumPy is pinned to 1.26.4 in the requirements files.
+
 Install PyTorch first, then the rest (with an NVIDIA GPU; for CPU use `https://download.pytorch.org/whl/cpu` instead):
 
 ```bash
